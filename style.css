@@ -1,0 +1,119 @@
+/* Reset e estilos globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #121212;
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Estilos do header */
+header {
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #ffffff;
+}
+
+/* Container para os cards */
+#lista-de-musicas {
+    /* display: flex - Torna o container flexível, permitindo organizar os itens em linha ou coluna */
+    display: flex;
+    
+    /* flex-wrap: wrap - Permite que os itens quebrem para a próxima linha quando não houver espaço */
+    flex-wrap: wrap;
+    
+    /* justify-content - Distribui os cards uniformemente */
+    justify-content: center;
+    
+    /* gap - Adiciona espaçamento entre os itens do flex container */
+    gap: 20px;
+    
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Estilo do card de música */
+.musica-card {
+    background-color: #282828;
+    border-radius: 8px;
+    padding: 16px;
+    width: 200px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    
+    /* Evita que os cards fiquem muito espremidos */
+    flex-shrink: 0;
+}
+
+.musica-card:hover {
+    background-color: #333333;
+    transform: scale(1.05);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+/* Conteúdo do card */
+.musica-card img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+.musica-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.musica-card p {
+    font-size: 14px;
+    color: #b3b3b3;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    color: #b3b3b3;
+}
+
+/* Layout responsivo */
+@media (max-width: 768px) {
+    #lista-de-musicas {
+        justify-content: space-around;
+    }
+    
+    .musica-card {
+        width: calc(50% - 20px);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .musica-card {
+        width: 100%;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+}
