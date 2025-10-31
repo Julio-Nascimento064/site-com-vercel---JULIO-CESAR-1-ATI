@@ -3,22 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Player de Música</title>
+    <title>MeuPlayer</title>
+    <!-- Importando fonte do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Meu Player de Música</h1>
+    <header class="header-fixo">
+        <div class="header-conteudo">
+            <h1>🎵 MeuPlayer</h1>
+            <nav>
+                <ul>
+                    <li><a href="#biblioteca">Biblioteca</a></li>
+                    <li><a href="#playlists">Playlists</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <div id="lista-de-musicas">
-            <!-- As músicas serão exibidas aqui -->
-        </div>
+        <section id="biblioteca" class="secao">
+            <h2>Sua Biblioteca</h2>
+            <div id="lista-de-musicas" class="grid-musicas">
+                <!-- As músicas serão exibidas aqui -->
+            </div>
+        </section>
+
+        <section id="playlists" class="secao">
+            <h2>Playlists por Gênero</h2>
+            
+            <div class="playlist-genero">
+                <h3>Pop</h3>
+                <div id="playlist-pop" class="grid-musicas">
+                    <!-- Músicas pop serão inseridas aqui -->
+                </div>
+            </div>
+
+            <div class="playlist-genero">
+                <h3>Rock</h3>
+                <div id="playlist-rock" class="grid-musicas">
+                    <!-- Músicas rock serão inseridas aqui -->
+                </div>
+            </div>
+
+            <div class="playlist-genero">
+                <h3>Eletrônica</h3>
+                <div id="playlist-eletronica" class="grid-musicas">
+                    <!-- Músicas eletrônicas serão inseridas aqui -->
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
-        <p>&copy; 2025 Meu Player de Música. Todos os direitos reservados.</p>
+        <p>&copy; 2025 MeuPlayer. Desenvolvido com 💚</p>
     </footer>
 
     <script src="app.js"></script>

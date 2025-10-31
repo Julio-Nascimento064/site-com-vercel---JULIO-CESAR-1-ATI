@@ -1,32 +1,92 @@
-// Array de objetos que simula um banco de dados de músicas
-// Cada objeto representa uma música com suas propriedades
+// Banco de dados de músicas por categoria
+// Biblioteca principal - músicas variadas
 const musicas = [
     {
-        // titulo: nome da música
         titulo: "Melody of Dreams",
-        // artista: nome do cantor ou banda
         artista: "The Night Owls",
-        // capaUrl: endereço da imagem da capa do álbum
-        // Usando picsum.photos para gerar imagens aleatórias de 200x200 pixels
         capaUrl: "https://picsum.photos/200/200?random=1"
     },
     {
         titulo: "Sunset Vibes",
         artista: "Summer Beats",
-        // random=2 garante uma imagem diferente da primeira música
         capaUrl: "https://picsum.photos/200/200?random=2"
     },
     {
         titulo: "Urban Rhythm",
         artista: "City Sounds",
-        // random=3 garante uma imagem diferente das anteriores
         capaUrl: "https://picsum.photos/200/200?random=3"
     },
     {
         titulo: "Ocean Waves",
         artista: "Chill Collective",
-        // random=4 garante uma imagem diferente das anteriores
         capaUrl: "https://picsum.photos/200/200?random=4"
+    },
+    {
+        titulo: "Digital Dreams",
+        artista: "Tech Beats",
+        capaUrl: "https://picsum.photos/200/200?random=5"
+    },
+    {
+        titulo: "Mountain Echo",
+        artista: "Nature Sounds",
+        capaUrl: "https://picsum.photos/200/200?random=6"
+    }
+];
+
+// Playlist de Pop
+const playlistPop = [
+    {
+        titulo: "Dancing Stars",
+        artista: "Luna Pop",
+        capaUrl: "https://picsum.photos/200/200?random=7"
+    },
+    {
+        titulo: "Summer Love",
+        artista: "The Dreamers",
+        capaUrl: "https://picsum.photos/200/200?random=8"
+    },
+    {
+        titulo: "City Lights",
+        artista: "Modern Hearts",
+        capaUrl: "https://picsum.photos/200/200?random=9"
+    }
+];
+
+// Playlist de Rock
+const playlistRock = [
+    {
+        titulo: "Electric Storm",
+        artista: "Thunder Roads",
+        capaUrl: "https://picsum.photos/200/200?random=10"
+    },
+    {
+        titulo: "Night Drive",
+        artista: "The Cruisers",
+        capaUrl: "https://picsum.photos/200/200?random=11"
+    },
+    {
+        titulo: "Wild Hearts",
+        artista: "Steel Dragons",
+        capaUrl: "https://picsum.photos/200/200?random=12"
+    }
+];
+
+// Playlist de Eletrônica
+const playlistEletronica = [
+    {
+        titulo: "Digital Pulse",
+        artista: "Cyber Beats",
+        capaUrl: "https://picsum.photos/200/200?random=13"
+    },
+    {
+        titulo: "Neon Nights",
+        artista: "Circuit Break",
+        capaUrl: "https://picsum.photos/200/200?random=14"
+    },
+    {
+        titulo: "Future Dreams",
+        artista: "Electronic Minds",
+        capaUrl: "https://picsum.photos/200/200?random=15"
     }
 ];
 
@@ -67,26 +127,41 @@ function criarCardMusica(musica) {
 }
 
 /**
- * Renderiza todos os cards de música na interface
+ * Renderiza uma lista de músicas em um container específico
+ * @param {Array} listaMusicas - Array de objetos de música
+ * @param {string} containerId - ID do elemento onde as músicas serão renderizadas
  */
-function renderizarMusicas() {
-    // Obter o container das músicas
-    const listaDeMusicas = document.getElementById('lista-de-musicas');
-    
+function renderizarListaMusicas(listaMusicas, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
     // Limpar o conteúdo existente
-    listaDeMusicas.innerHTML = '';
+    container.innerHTML = '';
     
     // Criar um fragmento para melhor performance
     const fragmento = document.createDocumentFragment();
     
     // Adicionar cada música ao fragmento
-    musicas.forEach(musica => {
+    listaMusicas.forEach(musica => {
         const card = criarCardMusica(musica);
         fragmento.appendChild(card);
     });
     
     // Adicionar todos os cards de uma vez
-    listaDeMusicas.appendChild(fragmento);
+    container.appendChild(fragmento);
+}
+
+/**
+ * Renderiza todas as seções de música
+ */
+function renderizarMusicas() {
+    // Renderizar biblioteca principal
+    renderizarListaMusicas(musicas, 'lista-de-musicas');
+    
+    // Renderizar playlists por gênero
+    renderizarListaMusicas(playlistPop, 'playlist-pop');
+    renderizarListaMusicas(playlistRock, 'playlist-rock');
+    renderizarListaMusicas(playlistEletronica, 'playlist-eletronica');
 }
 
 // Inicializar quando o DOM estiver pronto
