@@ -30,29 +30,64 @@ const musicas = [
     }
 ];
 
-// Função que cria e exibe os cards de música na interface
-function renderizarMusicas() {
-    // Obtém a referência do elemento onde as músicas serão inseridas
-    const listaDeMusicas = document.getElementById('lista-de-musicas');
+/**
+ * Cria um elemento de card de música com HTML semântico
+ * @param {Object} musica - Objeto contendo dados da música
+ * @returns {HTMLElement} Elemento do card criado
+ */
+function criarCardMusica(musica) {
+    // Criar o elemento article para o card
+    const card = document.createElement('article');
+    card.className = 'musica-card';
     
-    // Limpa o conteúdo anterior da lista
-    listaDeMusicas.innerHTML = '';
+    // Criar a imagem com lazy loading
+    const imagem = document.createElement('img');
+    imagem.src = musica.capaUrl;
+    imagem.alt = `Capa do álbum: ${musica.titulo}`;
+    imagem.loading = 'lazy'; // Carregamento lazy para melhor performance
     
-    // Para cada música no array, cria um card
-    musicas.forEach(musica => {
-        // Cria o HTML do card usando template string
-        const cardHTML = `
-            <div class="musica-card">
-                <img src="${musica.capaUrl}" alt="Capa de ${musica.titulo}">
-                <h3>${musica.titulo}</h3>
-                <p>${musica.artista}</p>
-            </div>
-        `;
-        
-        // Adiciona o card à lista de músicas
-        listaDeMusicas.innerHTML += cardHTML;
-    });
+    // Criar o título
+    const titulo = document.createElement('h3');
+    titulo.textContent = musica.titulo;
+    
+    // Criar o nome do artista
+    const artista = document.createElement('p');
+    artista.textContent = musica.artista;
+    
+    // Montar o card
+    card.appendChild(imagem);
+    card.appendChild(titulo);
+    card.appendChild(artista);
+    
+    // Adicionar interatividade
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Tocar ${musica.titulo} por ${musica.artista}`);
+    
+    return card;
 }
 
-// Chama a função quando a página carregar
+/**
+ * Renderiza todos os cards de música na interface
+ */
+function renderizarMusicas() {
+    // Obter o container das músicas
+    const listaDeMusicas = document.getElementById('lista-de-musicas');
+    
+    // Limpar o conteúdo existente
+    listaDeMusicas.innerHTML = '';
+    
+    // Criar um fragmento para melhor performance
+    const fragmento = document.createDocumentFragment();
+    
+    // Adicionar cada música ao fragmento
+    musicas.forEach(musica => {
+        const card = criarCardMusica(musica);
+        fragmento.appendChild(card);
+    });
+    
+    // Adicionar todos os cards de uma vez
+    listaDeMusicas.appendChild(fragmento);
+}
+
+// Inicializar quando o DOM estiver pronto
 document.addEventListener('DOMContentLoaded', renderizarMusicas);
